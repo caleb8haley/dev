@@ -1,0 +1,592 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caleb Whaley | Freelance Web Developer & Digital Services</title>
+<meta name="description" content="Independent freelance web developer building modern informational websites, service pages, and digital presence solutions for individuals and small businesses.">
+
+<style>
+  :root{
+    --bg:#eef3ff;
+    --ink:#101827;
+    --muted:#4b5563;
+    --glass: rgba(255,255,255,.62);
+    --line: rgba(16,24,39,.12);
+    --accent:#2563eb;
+    --accent2:#a855f7;
+    --accent3:#22c55e;
+    --shadow: 0 18px 45px rgba(16,24,39,.14);
+    --radius: 22px;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--ink);
+    line-height:1.9;
+    background:
+      radial-gradient(900px 520px at 15% -10%, rgba(37,99,235,.22), transparent 60%),
+      radial-gradient(900px 520px at 85% 10%, rgba(168,85,247,.18), transparent 60%),
+      radial-gradient(900px 520px at 50% 110%, rgba(34,197,94,.14), transparent 60%),
+      var(--bg);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 22px; }
+
+  /* Top nav */
+  .nav{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter: blur(12px);
+    background: rgba(238,243,255,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    padding:14px 0;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-weight:800;
+    letter-spacing:-.2px;
+  }
+  .mark{
+    width:12px; height:12px; border-radius:999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+  .links{
+    display:flex; gap:12px; flex-wrap:wrap;
+    font-size:14px; color:var(--muted);
+  }
+  .links a{
+    padding:8px 10px;
+    border-radius:999px;
+    border:1px solid transparent;
+  }
+  .links a:hover{
+    border-color: var(--line);
+    background: rgba(255,255,255,.65);
+    color: var(--ink);
+  }
+
+  /* Hero */
+  header{
+    padding:64px 0 34px;
+  }
+  .hero{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:18px;
+    align-items:stretch;
+  }
+  .glass{
+    background: var(--glass);
+    border:1px solid rgba(255,255,255,.55);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .glass:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(500px 280px at 15% 20%, rgba(37,99,235,.16), transparent 60%),
+      radial-gradient(500px 280px at 90% 25%, rgba(168,85,247,.14), transparent 60%),
+      radial-gradient(500px 280px at 50% 110%, rgba(34,197,94,.10), transparent 60%);
+    pointer-events:none;
+  }
+  .glass > *{ position:relative; }
+
+  .kicker{
+    display:inline-flex; gap:10px; align-items:center;
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,.6);
+    font-size:13px;
+    color: var(--muted);
+  }
+  h1{
+    margin:16px 0 10px;
+    font-size:54px;
+    letter-spacing:-1px;
+    line-height:1.06;
+  }
+  .lead{
+    margin:0;
+    font-size:16px;
+    color: var(--muted);
+    max-width:70ch;
+  }
+  .cta{
+    display:flex; gap:12px; flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .btn{
+    display:inline-block;
+    padding:12px 16px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,.72);
+    font-weight:700;
+    font-size:14px;
+  }
+  .btn.primary{
+    border:none;
+    color:#fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+
+  .hero-photo{
+    padding:0;
+    overflow:hidden;
+  }
+  .photo{
+    height:260px;
+    background:
+      linear-gradient(rgba(16,24,39,.18), rgba(16,24,39,.25)),
+      url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") center/cover no-repeat;
+  }
+  .photo-body{ padding:22px 24px 24px; }
+  .photo-body h2{
+    margin:0 0 10px;
+    font-size:18px;
+    letter-spacing:-.2px;
+  }
+  .photo-body p{
+    margin:0;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  /* Sections */
+  section{ padding:56px 0; }
+  .head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .head h2{
+    margin:0;
+    font-size:30px;
+    letter-spacing:-.3px;
+  }
+  .head p{
+    margin:0;
+    color: var(--muted);
+    font-size:14px;
+    max-width:75ch;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+  }
+  .card{
+    background: rgba(255,255,255,.74);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius: var(--radius);
+    box-shadow: 0 14px 35px rgba(16,24,39,.10);
+    padding:22px;
+  }
+  .card h3{
+    margin:0 0 10px;
+    font-size:16px;
+    letter-spacing:.15px;
+  }
+  .card p{
+    margin:0;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.8;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:999px;
+    background: rgba(37,99,235,.10);
+    border:1px solid rgba(37,99,235,.18);
+    color:#1f3a8a;
+    margin-bottom:10px;
+  }
+
+  .story{
+    background: rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:22px;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.9;
+  }
+
+  /* Portfolio */
+  .portfolio{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:14px;
+    margin-top:14px;
+  }
+  .shot{
+    border-radius: 18px;
+    overflow:hidden;
+    border:1px solid rgba(16,24,39,.12);
+    background:#fff;
+    box-shadow: 0 14px 30px rgba(16,24,39,.10);
+  }
+  .shot .img{
+    height:170px;
+    background-size:cover;
+    background-position:center;
+  }
+  .shot .cap{
+    padding:12px 14px 14px;
+    font-size:13px;
+    color: var(--muted);
+    line-height:1.7;
+  }
+
+  /* FAQ */
+  details{
+    background: rgba(255,255,255,.76);
+    border:1px solid rgba(16,24,39,.12);
+    border-radius: var(--radius);
+    padding:14px 16px;
+    box-shadow: 0 12px 26px rgba(16,24,39,.08);
+  }
+  details summary{
+    cursor:pointer;
+    font-weight:800;
+  }
+  details p{
+    margin:12px 0 0;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  /* Footer */
+  footer{
+    padding:56px 0 70px;
+    border-top:1px solid var(--line);
+    background: rgba(255,255,255,.45);
+  }
+  .foot{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:16px;
+    align-items:start;
+  }
+  .contact{
+    background: rgba(255,255,255,.78);
+    border:1px solid rgba(16,24,39,.12);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:22px;
+    font-size:14px;
+    color: var(--muted);
+  }
+  .contact p{ margin:8px 0; }
+  .fine{
+    margin:0;
+    color:#6b7280;
+    font-size:12px;
+    line-height:1.7;
+  }
+
+  @media (max-width: 980px){
+    .hero{ grid-template-columns: 1fr; }
+    .foot{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="mark"></span> Caleb Whaley</div>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#portfolio">Examples</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hero">
+    <div class="glass">
+      <div class="kicker">Independent Digital Services • Web Development • Project-based Delivery</div>
+      <h1>Calm design. Clear content. Reliable websites.</h1>
+      <p class="lead">
+        This website represents my independent freelance activity in web development and digital services.
+        I build informational websites and service pages that help individuals and small businesses present
+        what they offer in a clear, structured way—so visitors understand the message quickly and can contact easily.
+      </p>
+      <p class="lead" style="margin-top:10px;">
+        My approach is practical and detail-focused: readable typography, consistent sections, mobile-friendly layout,
+        and a professional online presence designed for long-term use.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="#contact">Request a Project</a>
+        <a class="btn" href="#services">View Services</a>
+        <a class="btn" href="#portfolio">See Examples</a>
+      </div>
+    </div>
+
+    <div class="glass hero-photo">
+      <div class="photo"></div>
+      <div class="photo-body">
+        <h2>What clients typically want</h2>
+        <p>
+          A site that looks professional, reads clearly, and makes it simple for visitors to understand services
+          and reach out. That’s the baseline I design for—no clutter, just clarity.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Services</h2>
+      <p>
+        Flexible digital services for building a clean online presence—whether you need a single landing page,
+        a structured multi-section site, or updates to an existing website.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tag">Core build</div>
+        <h3>Informational Website Development</h3>
+        <p>
+          Structured websites designed to introduce services, explain key details, and present information in a calm,
+          professional format. Great for independent professionals and small organizations.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Focused</div>
+        <h3>Landing Pages & Service Pages</h3>
+        <p>
+          Clear pages that explain what’s offered, what’s included, and how to get in touch. Built to guide visitors
+          toward an inquiry without overwhelming them with noise.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Usability</div>
+        <h3>Responsive Layout & Content Structure</h3>
+        <p>
+          Mobile-first design, readable spacing, and consistent section flow so the website feels easy to use on phones,
+          tablets, and desktop screens.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Maintenance</div>
+        <h3>Updates & Improvements</h3>
+        <p>
+          Text updates, new sections, layout refreshes, and general refinements to keep a website current and clear
+          without a full rebuild.
+        </p>
+      </div>
+    </div>
+
+    <div class="story" style="margin-top:16px;">
+      <strong style="color:var(--ink);">Service format:</strong>
+      All work is completed independently and delivered digitally on a project basis. This is a digital service offering only—
+      no physical products are sold or shipped. Final deliverables may include website files and/or a deployed web page,
+      depending on the scope agreed in advance.
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="head">
+      <h2>Approach</h2>
+      <p>
+        A simple process that keeps expectations clear: define the goal, build a structure that reads well,
+        and deliver a stable digital result.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1) Define the message</h3>
+        <p>
+          We clarify what the site should communicate and what visitors should understand after reading it.
+          This step keeps the final layout focused and avoids random sections.
+        </p>
+      </div>
+      <div class="card">
+        <h3>2) Build the structure</h3>
+        <p>
+          I create a clean layout with consistent sections (overview, services, process, FAQ, contact) and ensure
+          the content is readable across devices.
+        </p>
+      </div>
+      <div class="card">
+        <h3>3) Finalize & deliver</h3>
+        <p>
+          The completed website is delivered digitally. Optional small adjustments can be made depending on the
+          project scope and agreement.
+        </p>
+      </div>
+      <div class="card">
+        <h3>4) Updates (optional)</h3>
+        <p>
+          If you need ongoing edits later (new text, updated service list, layout refresh), updates can be handled
+          as separate requests.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Examples (style references)</h2>
+      <p>
+        The following images represent clean, modern visual references similar to the type of presentation commonly used
+        for digital service websites. Final work is customized per project.
+      </p>
+    </div>
+
+    <div class="portfolio">
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8');"></div>
+        <div class="cap">Minimal service page style — clean typography and strong section hierarchy.</div>
+      </div>
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1522542550221-31fd19575a2d');"></div>
+        <div class="cap">Landing page reference — focused explanation + clear next step for inquiries.</div>
+      </div>
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');"></div>
+        <div class="cap">Structured layout reference — balanced spacing and organized content blocks.</div>
+      </div>
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');"></div>
+        <div class="cap">Professional tone reference — clean presentation for individuals and small teams.</div>
+      </div>
+    </div>
+
+    <div class="story" style="margin-top:14px;">
+      <strong style="color:var(--ink);">Note:</strong>
+      These are general visual references for style and presentation. They are not claims of specific client work.
+      Each delivered website is built based on project scope and content provided by the client.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Client feedback (examples)</h2>
+      <p>Short examples of the kind of feedback clients typically share after a clean, structured delivery.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>“It reads clearly on mobile.”</h3>
+        <p>
+          The layout is easy to follow, the sections make sense, and the important information is obvious.
+          Exactly what we needed for a practical service site.
+        </p>
+      </div>
+      <div class="card">
+        <h3>“Simple, professional, and organized.”</h3>
+        <p>
+          The site doesn’t feel cluttered. The structure is clean and the content is presented in a way that builds trust.
+        </p>
+      </div>
+      <div class="card">
+        <h3>“Communication was straightforward.”</h3>
+        <p>
+          The project was handled in a clear, step-by-step way. Delivery was digital and easy to access.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <h2>FAQ</h2>
+      <p>Quick answers about project-based digital website services.</p>
+    </div>
+
+    <div class="grid">
+      <details>
+        <summary>What do you sell?</summary>
+        <p>
+          Digital services only: website development, service pages, and updates. No physical products are sold or shipped.
+        </p>
+      </details>
+      <details>
+        <summary>How is delivery handled?</summary>
+        <p>
+          Delivery is digital. Completed work may be provided as website files and/or a deployed page depending on scope.
+        </p>
+      </details>
+      <details>
+        <summary>Is the work remote?</summary>
+        <p>
+          Yes. Projects are completed remotely and handled on a project-by-project basis with clear deliverables.
+        </p>
+      </details>
+      <details>
+        <summary>Can you update an existing website?</summary>
+        <p>
+          Yes. Updates can include text edits, new sections, and layout adjustments as requested.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <h2 style="margin:0 0 10px; font-size:30px;">Contact</h2>
+      <p class="fine" style="margin:0 0 12px;">
+        Independent freelance web development and digital services. All work is delivered digitally on a project basis.
+        No physical goods are involved.
+      </p>
+      <p class="fine">
+        If you need a structured website that clearly presents services and makes it easy for visitors to contact you,
+        reach out using the details provided.
+      </p>
+    </div>
+
+    <div class="contact">
+      <p><strong>Name:</strong> Caleb Whaley</p>
+      <p><strong>Email:</strong> calebhaley6@outlook.com</p>
+      <p><strong>Phone:</strong> 419-720-7507</p>
+      <p><strong>Address:</strong> 1840 Wellesley Dr, Toledo, OH 43606</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
